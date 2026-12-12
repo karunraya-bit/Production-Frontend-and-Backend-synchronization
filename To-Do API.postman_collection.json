@@ -1,0 +1,349 @@
+{
+  "info": {
+    "_postman_id": "4607b9e0-dd6f-4177-93be-fdb2849e3b3d",
+    "name": "To-Do API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60411906"
+  },
+  "item": [
+    {
+      "name": "Create reading task",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Read a book before bed\",\r\n  \"description\": \"Read one chapter for about 30 minutes\",\r\n  \"isCompleted\": false\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4005/api/tasks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4005",
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create shopping task",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Buy groceries for the week\",\r\n  \"description\": \"Pick up vegetables, bread, milk, and rice\",\r\n  \"isCompleted\": false,\r\n  \"dueDate\": \"2026-12-13T12:00:00.000Z\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4005/api/tasks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4005",
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create sleep routine task",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Follow the planned bedtime routine\",\r\n  \"description\": \"Put devices away and get ready for bed by 10:30\",\r\n  \"isCompleted\": false\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4005/api/tasks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4005",
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create gaming task",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Join the evening gaming session\",\r\n  \"description\": \"Play with friends for one hour\",\r\n  \"isCompleted\": false\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4005/api/tasks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4005",
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create exercise task",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Complete a morning workout\",\r\n  \"description\": \"Exercise for 30 minutes and cool down\",\r\n  \"isCompleted\": false,\r\n  \"dueDate\": \"2026-12-13T06:30:00.000Z\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4005/api/tasks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4005",
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET ALL",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4005/api/tasks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4005",
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET Filtered True",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4005/api/tasks?completed=true",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4005",
+          "path": [
+            "api",
+            "tasks"
+          ],
+          "query": [
+            {
+              "key": "completed",
+              "value": "true"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET Filtered False",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4005/api/tasks?completed=false",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4005",
+          "path": [
+            "api",
+            "tasks"
+          ],
+          "query": [
+            {
+              "key": "completed",
+              "value": "false"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET One from ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4005/api/tasks/6b1cf1c22731b45789c25e94",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4005",
+          "path": [
+            "api",
+            "tasks",
+            "6b1cf1c22731b45789c25e94"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PATCH Request",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"isCompleted\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4005/api/tasks/6b1cf1c22731b45789c25e94",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4005",
+          "path": [
+            "api",
+            "tasks",
+            "6b1cf1c22731b45789c25e94"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete the shopping task",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4005/api/tasks/6b1cef952731b45789c25e92",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4005",
+          "path": [
+            "api",
+            "tasks",
+            "6b1cef952731b45789c25e92"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET for deleted shopping task",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4005/api/tasks/6b1cef952731b45789c25e92",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4005",
+          "path": [
+            "api",
+            "tasks",
+            "6b1cef952731b45789c25e92"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create task missing title",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"description\": \"Check required-title validation\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4005/api/tasks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4005",
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
