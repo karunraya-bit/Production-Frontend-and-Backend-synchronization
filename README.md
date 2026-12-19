@@ -16,22 +16,36 @@ API returns it as `id`.
 Open PowerShell in the project folder and install the server dependencies:
 
 ```powershell
+Copy-Item .\Server\.env.example .\Server\.env
 cd .\Server
 npm install
 ```
 
-Create a file named `.env` inside the `Server` folder. Add your local MongoDB
-settings:
+Copy `Server/.env.example` to `Server/.env`, then set your MongoDB connection
+string and a private JWT signing key:
 
 ```env
 PORT=4005
 MONGO_URL=mongodb://localhost:27017/tasksDB
+JWT_SECRET=replace-with-a-long-random-secret
+UI_URI=http://localhost:5173
 ```
 
 `MONGO_URL` must be a MongoDB connection string. For MongoDB Atlas, use your Atlas
-connection string and database name instead. Keep real credentials private: do not
-commit or upload the local `.env` file to the public GitHub repository. Create it
-locally before starting the API.
+connection string and database name instead. `JWT_SECRET` must be a long,
+random, stable value; `UI_URI` must match the frontend origin. Keep real
+credentials private: do not commit or upload the local `.env` file to the public
+GitHub repository. The root `.gitignore` excludes `.env` files.
+
+Generate a strong JWT key locally with Node.js:
+
+```powershell
+node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
+```
+
+Use the generated value for `JWT_SECRET` and keep it private. Never use a
+temporary or publicly shared key for a deployed application. When the API starts,
+`MongoDB Connected: ...` confirms that the database connection initialized.
 
 ## Run the API
 
@@ -52,6 +66,8 @@ All endpoints use the base URL `http://localhost:4005`.
 
 | Method | Path | Purpose | Success |
 | --- | --- | --- | --- |
+| POST | `/api/auth/signup` | Create an account | 201 Created |
+| POST | `/api/auth/login` | Sign in and receive a JWT | 200 OK |
 | POST | `/api/tasks` | Create one task | 201 Created |
 | GET | `/api/tasks` | Get all tasks | 200 OK |
 | GET | `/api/tasks?completed=true` | Get completed tasks | 200 OK |
@@ -61,6 +77,9 @@ All endpoints use the base URL `http://localhost:4005`.
 | DELETE | `/api/tasks/:id` | Delete a task | 204 No Content |
 
 POST and PATCH requests with JSON bodies should use `Content-Type: application/json`.
+Every `/api/tasks` request requires `Authorization: Bearer <token>`. Signup and
+login are public. Task records are scoped to the authenticated user; users cannot
+read, update, or delete another user's tasks.
 POST creates one task per request. To add multiple tasks, send a separate POST for
 each one; GET all returns them together as a JSON array.
 
@@ -104,5 +123,25 @@ GET should return `404 Not Found`.
 
 ## Database collection
 
-Mongoose stores task documents in the `tasks` collection in the database named by
-`MONGO_URL` (the local example above uses `tasksDB`).
+Mongoose stores user documents in the `users` collection and task documents in
+the `tasks` collection in the database named by `MONGO_URL` (the local example
+above uses `tasksDB`). Each task stores its owner's user ID. Existing task
+documents created before ownership was added do not appear in user task lists;
+back them up and assign an owner before migrating them if they need to be kept.
+
+## Frontend
+
+From a second terminal:
+
+```powershell
+cd .\todo-ui
+npm install
+npm run dev
+```
+
+Vite proxies `/api` requests to `http://localhost:4005`. To use a different API
+base URL, set `VITE_API_BASE_URL` in `todo-ui/.env` and restart Vite. The JWT is
+stored in browser local storage and attached to API requests as a Bearer token.
+It remains available after a page refresh and is removed when the user signs out.
+The dashboard routes redirect unauthenticated users to the login page, and the
+API independently verifies the JWT before accessing task data.

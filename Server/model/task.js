@@ -10,7 +10,8 @@ const taskSchema = new mongoose.Schema(
         },
         description: {
             type: String,
-            trim: true
+            trim: true,
+            maxlength: [1000, 'Description must not be more than 1000 characters']
         },
         isCompleted: {
             type: Boolean,
@@ -18,6 +19,11 @@ const taskSchema = new mongoose.Schema(
         },
         dueDate: {
             type: Date
+        },
+        user: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'User',
+            required: true
         }
     },
     {
@@ -27,6 +33,7 @@ const taskSchema = new mongoose.Schema(
             transform: (document, result) => {
                 delete result._id;
                 delete result.__v;
+                delete result.user;
                 return result;
             }
         }

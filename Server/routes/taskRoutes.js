@@ -1,8 +1,10 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const Task = require('../model/task');
+const authMiddleware = require('../middleware/auth');
 
 const router = express.Router();
+router.use(authMiddleware);
 
 const ALLOWED_FIELDS = ['title', 'description', 'isCompleted', 'dueDate'];
 const pickFields = (body) => {
@@ -44,7 +46,10 @@ router.param('id', (req, res, next, id) => {
 // Create a task
 router.post('/', async (req, res, next) => {
     try {
-        const task = await Task.create(pickFields(req.body || {}));
+        const task = await Task.create({
+            ...pickFields(req.body || {}),
+            user: req.user.id
+        });
         res.status(201).json(task);
     } catch (error) {
         handleError(error, res, next);
@@ -54,7 +59,7 @@ router.post('/', async (req, res, next) => {
 // Get all tasks (optional ?completed=true or ?completed=false)
 router.get('/', async (req, res, next) => {
     try {
-        const filter = {};
+        const filter = { user: req.user.id };
 
         if (req.query.completed !== undefined) {
             if (!['true', 'false'].includes(req.query.completed)) {
@@ -75,7 +80,7 @@ router.get('/', async (req, res, next) => {
 // Get task by ID
 router.get('/:id', async (req, res, next) => {
     try {
-        const task = await Task.findById(req.params.id);
+        const task = await Task.findOne({ _id: req.params.id, user: req.user.id });
 
         if (!task) {
             return res.status(404).json({
@@ -100,10 +105,14 @@ router.patch('/:id', async (req, res, next) => {
             });
         }
 
-        const task = await Task.findByIdAndUpdate(req.params.id, updates, {
-            new: true,
-            runValidators: true
-        });
+        const task = await Task.findOneAndUpdate(
+            { _id: req.params.id, user: req.user.id },
+            updates,
+            {
+                new: true,
+                runValidators: true
+            }
+        );
 
         if (!task) {
             return res.status(404).json({
@@ -120,7 +129,7 @@ router.patch('/:id', async (req, res, next) => {
 // Delete a task
 router.delete('/:id', async (req, res, next) => {
     try {
-        const task = await Task.findByIdAndDelete(req.params.id);
+        const task = await Task.findOneAndDelete({ _id: req.params.id, user: req.user.id });
 
         if (!task) {
             return res.status(404).json({

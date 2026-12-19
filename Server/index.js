@@ -1,9 +1,18 @@
 require('dotenv').config();
+if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+    throw new Error('JWT_SECRET must be configured with at least 32 characters.');
+}
 const express = require('express');
 const connectDB = require('./config/db');
 const taskRoutes = require('./routes/taskRoutes');
+const authRouter = require('./routes/authRouter');
+const cors = require('cors');
 
 const app = express();
+app.use(cors({
+    origin: process.env.UI_URI || 'http://localhost:5173',
+}));
+
 app.use(express.json());
 
 app.get('/', (req, res) => {
@@ -11,6 +20,7 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/tasks', taskRoutes);
+app.use('/api/auth', authRouter);
 
 app.use((req, res) => {
     res.status(404).json({ message: 'Route not found' });
